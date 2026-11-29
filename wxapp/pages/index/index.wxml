@@ -1,5 +1,18 @@
 <!--index.wxml-->
 
-<scroll-view class="scrollarea" scroll-y type="list">
-    abc
-</scroll-view>
+<view class = "container">
+    <view id = "header">
+        <view id = "title">
+            控制系统列表
+        </view>
+    </view>
+    <view id = "content">
+        <view id = "tooltip">
+
+        </view>
+        <view id = "menu">
+
+        </view>
+
+    </view>
+</view>
