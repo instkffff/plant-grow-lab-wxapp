@@ -1,0 +1,99 @@
+<!-- authEditor 前端页面 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Auth Editor</title>
+</head>
+<body>
+    <h1>Auth Editor</h1>
+
+    <h2>用户列表</h2>
+    <button onclick="loadUsers()">刷新</button>
+    <div id="userList"></div>
+
+    <h2>添加用户</h2>
+    <input type="text" id="addPhone" placeholder="手机号">
+    <input type="password" id="addPassword" placeholder="密码">
+    <button onclick="addUser()">添加</button>
+    <div id="addMessage"></div>
+
+    <h2>删除用户</h2>
+    <input type="text" id="deletePhone" placeholder="手机号">
+    <button onclick="deleteUser()">删除</button>
+    <div id="deleteMessage"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:8100';
+
+        async function loadUsers() {
+            try {
+                const res = await fetch(`${API_BASE}/list`);
+                const data = await res.json();
+                const container = document.getElementById('userList');
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.map(u =>
+                        `<div>${u.userPhone} ${u.password}</div>`
+                    ).join('');
+                } else {
+                    container.innerHTML = '暂无用户';
+                }
+            } catch (e) {
+                document.getElementById('userList').innerHTML = '请求失败';
+            }
+        }
+
+        async function addUser() {
+            const phone = document.getElementById('addPhone').value.trim();
+            const password = document.getElementById('addPassword').value.trim();
+            const msgEl = document.getElementById('addMessage');
+            if (!phone || !password) {
+                msgEl.innerHTML = '手机号和密码不能为空';
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userPhone: phone, password })
+                });
+                const data = await res.json();
+                msgEl.innerHTML = data.success ? '添加成功' : data.error;
+                if (data.success) {
+                    document.getElementById('addPhone').value = '';
+                    document.getElementById('addPassword').value = '';
+                    loadUsers();
+                }
+            } catch (e) {
+                msgEl.innerHTML = '请求失败';
+            }
+        }
+
+        async function deleteUser() {
+            const phone = document.getElementById('deletePhone').value.trim();
+            const msgEl = document.getElementById('deleteMessage');
+            if (!phone) {
+                msgEl.innerHTML = '手机号不能为空';
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/delete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userPhone: phone })
+                });
+                const data = await res.json();
+                msgEl.innerHTML = data.success ? '删除成功' : data.error;
+                if (data.success) {
+                    document.getElementById('deletePhone').value = '';
+                    loadUsers();
+                }
+            } catch (e) {
+                msgEl.innerHTML = '请求失败';
+            }
+        }
+
+        loadUsers();
+    </script>
+</body>
+</html>
