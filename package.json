@@ -1,26 +1,26 @@
 {
-  "name": "plant-grow-lab-wxapp",
-  "version": "1.0.0",
-  "description": "wxapp",
-  "keywords": [
-    "wxapp"
-  ],
-  "homepage": "https://github.com/instkffff/plant-grow-lab-wxapp#readme",
-  "bugs": {
-    "url": "https://github.com/instkffff/plant-grow-lab-wxapp/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/instkffff/plant-grow-lab-wxapp.git"
-  },
-  "license": "ISC",
-  "author": "NightCandle",
-  "type": "module",
-  "main": "wxAuthServer.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "mqtt": "^5.16.1"
-  }
+    "name": "plant-grow-lab-wxapp",
+    "version": "1.0.0",
+    "description": "wxapp",
+    "keywords": [
+        "wxapp"
+    ],
+    "homepage": "https://github.com/instkffff/plant-grow-lab-wxapp#readme",
+    "bugs": {
+        "url": "https://github.com/instkffff/plant-grow-lab-wxapp/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/instkffff/plant-grow-lab-wxapp.git"
+    },
+    "license": "ISC",
+    "author": "NightCandle",
+    "type": "module",
+    "main": "wxAuthServer.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "dependencies": {
+        "mqtt": "^5.16.1"
+    }
 }

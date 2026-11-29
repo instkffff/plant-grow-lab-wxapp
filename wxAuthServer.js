@@ -42,16 +42,16 @@ res topic: /auth/response
 
 // 读取用户列表
 function loadUsers() {
-  const content = fs.readFileSync(authFile, 'utf-8');
-  const lines = content.trim().split('\n');
-  const users = new Map();
-  for (const line of lines) {
-    const [phone, password] = line.split(',');
-    if (phone && password) {
-      users.set(phone.trim(), password.trim());
+    const content = fs.readFileSync(authFile, 'utf-8');
+    const lines = content.trim().split('\n');
+    const users = new Map();
+    for (const line of lines) {
+        const [phone, password] = line.split(',');
+        if (phone && password) {
+            users.set(phone.trim(), password.trim());
+        }
     }
-  }
-  return users;
+    return users;
 }
 
 const users = loadUsers();
@@ -60,35 +60,35 @@ const users = loadUsers();
 const client = mqtt.connect(mqttBroker, { clientId: authClientId });
 
 client.on('connect', () => {
-  console.log('Connected to MQTT broker');
-  client.subscribe(authTopic, (err) => {
-    if (err) {
-      console.error('Subscribe error:', err);
-    } else {
-      console.log(`Subscribed to ${authTopic}`);
-    }
-  });
+    console.log('Connected to MQTT broker');
+    client.subscribe(authTopic, (err) => {
+        if (err) {
+            console.error('Subscribe error:', err);
+        } else {
+            console.log(`Subscribed to ${authTopic}`);
+        }
+    });
 });
 
 client.on('message', (topic, message) => {
-  if (topic !== authTopic) return;
+    if (topic !== authTopic) return;
 
-  try {
-    const payload = JSON.parse(message.toString());
-    const { userPhone, password } = payload;
+    try {
+        const payload = JSON.parse(message.toString());
+        const { userPhone, password } = payload;
 
-    const res = {
-      status: (users.get(userPhone) === password) ? 'success' : 'failed',
-    };
+        const res = {
+            status: (users.get(userPhone) === password) ? 'success' : 'failed',
+        };
 
-    client.publish(authResponseTopic, JSON.stringify(res));
-  } catch (e) {
-    console.error('Message parse error:', e.message);
-    client.publish(authResponseTopic, JSON.stringify({ status: 'failed' }));
-  }
+        client.publish(authResponseTopic, JSON.stringify(res));
+    } catch (e) {
+        console.error('Message parse error:', e.message);
+        client.publish(authResponseTopic, JSON.stringify({ status: 'failed' }));
+    }
 });
 
 client.on('error', (err) => {
-  console.error('MQTT error:', err);
+    console.error('MQTT error:', err);
 });
 
