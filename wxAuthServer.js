@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 
 const mqttBroker = 'mqtt://192.168.50.127:1883';
 const authTopic = '/auth';
+const authResponseTopic = '/auth/response';
 const authClientId = 'wxAuthServer';
 
 const authFile = path.join(__dirname, 'userList.csv');
@@ -26,13 +27,13 @@ const authFile = path.join(__dirname, 'userList.csv');
 
 {
   "userPhone": "PhoneNumber",
-  "password": "Password",
+  "password": "Password"
 }
 
-res
+res topic: /auth/response
 
 {
-  "status": "success" | "failed",
+  "status": "success" | "failed"
 }
 
 如果手机号和密码都正确，返回status为success，否则返回status为failed。
@@ -80,10 +81,10 @@ client.on('message', (topic, message) => {
       status: (users.get(userPhone) === password) ? 'success' : 'failed',
     };
 
-    client.publish(authTopic, JSON.stringify(res));
+    client.publish(authResponseTopic, JSON.stringify(res));
   } catch (e) {
     console.error('Message parse error:', e.message);
-    client.publish(authTopic, JSON.stringify({ status: 'failed' }));
+    client.publish(authResponseTopic, JSON.stringify({ status: 'failed' }));
   }
 });
 
