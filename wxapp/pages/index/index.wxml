@@ -8,10 +8,44 @@
     </view>
     <view id = "content">
         <view id = "tooltip">
-
+            点击进入控制系统
         </view>
-        <view id = "menu">
-
+        <view id = "menu" bindtouchstart="handleTouchStart" bindtouchend="handleTouchEnd">
+            <view 
+                id = "Penv" 
+                class= "menu-item {{pressedId === 'Penv' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd"
+                bindtouchcancel="onTouchEnd"
+            ></view>
+            <view 
+                id = "Plight" 
+                class= "menu-item {{pressedId === 'Plight' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd"
+                bindtouchcancel="onTouchEnd"
+            ></view>
+            <view 
+                id = "Animal" 
+                class= "menu-item {{pressedId === 'Animal' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd"
+                bindtouchcancel="onTouchEnd"
+            ></view>
+            <view 
+                id = "Klab" 
+                class= "menu-item {{pressedId === 'Klab' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd"
+                bindtouchcancel="onTouchEnd"
+            ></view>
+            <view 
+                id = "Mlab" 
+                class= "menu-item {{pressedId === 'Mlab' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd"
+                bindtouchcancel="onTouchEnd"
+            ></view>
         </view>
 
     </view>

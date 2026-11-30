@@ -1,0 +1,94 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    background-color: #00101F;
+    height: 100vh;
+}
+
+#header {
+    height: 104px;
+    background-color: #03565C;
+    display: flex;
+    flex-direction: column;
+}
+
+#title {
+    font-size: 24px;
+    color: #fff;
+    line-height: 64px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+#content {
+    flex: 1;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+#tooltip {
+    font-size: 16px;
+    color: #fff;
+    line-height: 48px;
+    text-align: center;
+    border: 1px solid #03565C;
+    box-sizing: border-box;
+}
+
+#menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.menu-item {
+    width: calc(50% - 8px);
+    aspect-ratio: 1/1;
+}
+
+#Penv {
+    background-image: url('pages/index/images/Penv.svg');
+    background-size: cover;
+}
+
+#Penv.pressed {
+    background-image: url('pages/index/images/PenvP.svg');
+}
+
+#Plight {
+    background-image: url('pages/index/images/L.svg');
+    background-size: cover;
+}
+
+#Plight.pressed {
+    background-image: url('pages/index/images/LP.svg');
+}
+
+#Animal {
+    background-image: url('pages/index/images/Animal.svg');
+    background-size: cover;
+}
+
+#Animal.pressed {
+    background-image: url('pages/index/images/AnimalP.svg');
+}
+
+#Klab {
+    background-image: url('pages/index/images/Klab.svg');
+    background-size: cover;
+}
+
+#Klab.pressed {
+    background-image: url('pages/index/images/KlabP.svg');
+}
+
+#Mlab {
+    background-image: url('pages/index/images/Mlab.svg');
+    background-size: cover;
+}
+
+#Mlab.pressed {
+    background-image: url('pages/index/images/MlabP.svg');
+}
