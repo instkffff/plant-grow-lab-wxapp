@@ -1,6 +1,7 @@
 {
     "usingComponents": {
         "nav": "/components/nav/nav",
-        "picker": "/components/picker/picker"
+        "picker": "/components/picker/picker",
+        "switch": "/components/switch/switch"
     }
 }

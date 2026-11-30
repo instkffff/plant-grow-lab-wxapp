@@ -1,4 +1,5 @@
 <view class="container">
     <nav></nav>
     <picker></picker>
+    <switch title="开关" options="{{['关闭', '开启']}}" datapoint="1"></switch>
 </view>
