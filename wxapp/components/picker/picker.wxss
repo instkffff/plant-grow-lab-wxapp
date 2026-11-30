@@ -1,0 +1,35 @@
+.section{
+    height: 48px;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.picker-container{
+    display: flex;
+    flex-direction: column;
+    height: 48px;
+    border: 1px solid #03565C;
+    box-sizing: border-box;
+}
+
+.picker{
+    display: flex;
+    flex-direction: row;
+}
+
+.picker-result{
+    font-size: 16px;
+    color: #fff;
+    line-height: 48px;
+    text-align: left;
+    padding-left: 16px;
+    flex: 1;
+}
+
+.picker-icon{
+    width: 48px;
+    height: 48px;
+    background-image: url('/components/picker/pick.svg');
+    background-size: cover;
+}

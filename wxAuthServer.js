@@ -78,6 +78,7 @@ client.on('message', (topic, message) => {
         const { userPhone, password } = payload;
 
         const res = {
+            userPhone,
             status: (users.get(userPhone) === password) ? 'success' : 'failed',
         };
 

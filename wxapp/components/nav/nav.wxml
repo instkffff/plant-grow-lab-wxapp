@@ -1,0 +1,8 @@
+<!-- nav-->
+
+<view class="nav">
+    <view class="nav-content">
+        <view class="back" bindtap="onBack"></view>
+        <view class="nav-title">{{title}}</view>
+    </view>
+</view>

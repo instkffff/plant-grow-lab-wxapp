@@ -1,6 +1,12 @@
 {
     "pages": [
-        "pages/index/index"
+        "pages/index/index",
+        "pages/login/login",
+        "pages/light/light",
+        "pages/animal/animal",
+        "pages/KLab/klab",
+        "pages/MLab/mlab",
+        "pages/PEnv/penv"
     ],
     "window": {
         "navigationBarTextStyle": "black",

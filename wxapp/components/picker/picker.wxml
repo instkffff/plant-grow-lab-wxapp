@@ -1,0 +1,8 @@
+<view class="section">
+    <picker class="picker-container" bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+        <view class="picker">
+            <view class="picker-result">{{array[index]}}</view>
+            <view class="picker-icon"></view>
+        </view>
+    </picker>
+</view>

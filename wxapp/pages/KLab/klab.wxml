@@ -1,0 +1,4 @@
+<view class="container">
+    <nav></nav>
+    <picker></picker>
+</view>
