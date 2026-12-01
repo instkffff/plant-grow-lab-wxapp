@@ -4,8 +4,8 @@
         <image wx:if="{{!isOn}}" src="/components/switch/0.svg" class="switch-bg" />
         <image wx:else src="/components/switch/1.svg" class="switch-bg" />
         <view class="switch-content">
-            <view class="switch-option">{{options[0]}}</view>
-            <view class="switch-option">{{options[1]}}</view>
+            <view class="switch-option">{{option1}}</view>
+            <view class="switch-option">{{option2}}</view>
         </view>
     </view>
 </view>

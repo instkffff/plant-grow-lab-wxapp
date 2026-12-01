@@ -16,8 +16,6 @@ Page({
             this.setData({ pressedId: '' })
         }
         const url = e.currentTarget.dataset.url
-        app.globalData.title = e.currentTarget.dataset.title
-        app.globalData.pageID = e.currentTarget.dataset.pageid
         
         wx.navigateTo({ 
             url,

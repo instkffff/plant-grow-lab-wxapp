@@ -1,12 +1,17 @@
 // app.js
+
+import { 
+    PLANT, ENVSYSTEM, ANIMAL, KLAB, MLAB, 
+    PLANT_index, ENVSYSTEM_index, ANIMAL_index,
+    KLAB_index, MLAB_index
+} from './utils/data.js'
+
 App({
     onLaunch() {
-
+        
     },
     globalData: {
-        title: '恒温湿培养室',
         login: 'false',
-        pageID: "0",
         pickerArray: {
             light: [
                 '培养架一 | 一层', '培养架一 | 二层', '培养架一 | 三层', 
@@ -23,6 +28,21 @@ App({
                 '空调设置',
                 '细胞间', '缓冲间',
             ],
+        },
+        dataTable: {
+            mqttClient: null,
+            PLANT,
+            ENVSYSTEM,
+            ANIMAL,
+            KLAB,
+            MLAB
+        },
+        dataIndex: {
+            PLANT_index,
+            ENVSYSTEM_index,
+            ANIMAL_index,
+            KLAB_index,
+            MLAB_index
         }
     }
 })

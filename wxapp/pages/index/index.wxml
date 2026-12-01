@@ -20,8 +20,6 @@
                 bindtouchend="onTouchEnd"
                 bindtouchcancel="onTouchEnd"
                 data-url="../PEnv/penv"
-                data-title="环境控制系统"
-                data-pageid="1"
             ></view>
 
             <!-- 跳转 "pages/light/light" -->
@@ -32,8 +30,6 @@
                 bindtouchend="onTouchEnd"
                 bindtouchcancel="onTouchEnd"
                 data-url="../light/light"
-                data-title="培养灯"
-                data-pageid="2"
             ></view>
 
             <!-- 跳转 "pages/animal/animal" -->
@@ -44,8 +40,6 @@
                 bindtouchend="onTouchEnd"
                 bindtouchcancel="onTouchEnd"
                 data-url="../animal/animal"
-                data-title="动物控制系统"
-                data-pageid="3"
             ></view>
 
             <!-- 跳转 "pages/KLab/klab" -->
@@ -56,8 +50,6 @@
                 bindtouchend="onTouchEnd"
                 bindtouchcancel="onTouchEnd"
                 data-url="../KLab/klab"
-                data-title="千级洁净实验室"
-                data-pageid="4"
             ></view>
 
             <!-- 跳转 "pages/MLab/mlab" -->
@@ -68,8 +60,6 @@
                 bindtouchend="onTouchEnd"
                 bindtouchcancel="onTouchEnd"
                 data-url="../MLab/mlab"
-                data-title="万级洁净实验室"
-                data-pageid="5"
             ></view>
         </view>
 

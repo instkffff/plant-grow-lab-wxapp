@@ -1,4 +1,4 @@
-import mitt from './lib/mitt.mjs'
+import mitt from './lib/mitt.js'
 
 const emitter = mitt()
 

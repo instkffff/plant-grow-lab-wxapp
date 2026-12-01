@@ -1,3 +1,5 @@
+import { emitter } from '../../utils/event.js'
+
 const app = getApp()
 
 /* 
@@ -21,30 +23,29 @@ pickerArray: {
 */
 
 Component({
-    data: {
-        index: 0,
-        array: []
-    },
-    attached() {
-        const pageID = app.globalData.pageID
-        const array = app.globalData.pickerArray
-
-        let ListArray = []
-
-        if (parseInt(pageID) === 2) {
-            ListArray = array.light
-        } else if (parseInt(pageID) === 4) {
-            ListArray = array.klab
-        } else if (parseInt(pageID) === 5) {
-            ListArray = array.mlab
+    properties: {
+        source: {
+            type: String,
+            value: ''
         }
-
-        this.setData({ array: ListArray })
     },
+    data: {
+        index: 0
+    },
+    lifetimes: {
+        attached() {
+            const array = app.globalData.pickerArray
+            let ListArray = []
+            ListArray = array[this.properties.source]
+            this.setData({ array: ListArray })
+        },
+    },
+
     methods: {
         bindPickerChange(e) {
             this.setData({ index: e.detail.value })
             console.log(e.detail.value)
+            emitter.emit(this.properties.source, e.detail.value)
         }
     }
 })
