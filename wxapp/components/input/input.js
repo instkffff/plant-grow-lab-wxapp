@@ -30,6 +30,14 @@ Component({
         datapoint: {
             type: String,
             value: ''
+        },
+        clampT: {
+            type: String,
+            value: ''
+        },
+        clampB: {
+            type: String,
+            value: ''
         }
     },
 
@@ -64,7 +72,12 @@ Component({
                 success(res) {
                     if (res.confirm) {
                         const newValue = res.content
-
+                        if (newValue < self.properties.clampB) {
+                            newValue = self.properties.clampB
+                        }
+                        if (newValue > self.properties.clampT) {
+                            newValue = self.properties.clampT
+                        }
                         // 实际改为 mqtt publish
                         self.setData({ value: newValue })
                     }
