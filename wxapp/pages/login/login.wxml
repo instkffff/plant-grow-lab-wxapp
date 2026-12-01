@@ -6,11 +6,11 @@
         <view id = "username">
             手机号
         </view>
-        <input id = "usernameInput" placeholder = "请输入手机号" />
+        <input id = "usernameInput" placeholder = "请输入手机号" value = "{{username}}" bindinput="onUsernameInput" />
         <view id = "password">
             密码
         </view>
-        <input id = "passwordInput" placeholder = "请输入密码" />
+        <input id = "passwordInput" placeholder = "请输入密码" value = "{{password}}" bindinput="onPasswordInput" />
     </view>
-    <view id = "loginButton">登录</view>
+    <view id = "loginButton" bindtap="onLogin">登录</view>
 </view>
