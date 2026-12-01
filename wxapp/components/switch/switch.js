@@ -2,6 +2,12 @@ import { emitter } from '../../utils/event.js'
 
 const app = getApp()
 
+function getIvalue(datapoint) {
+    const dataIndex = app.globalData.dataIndex.PLANT_index[datapoint]
+    const value = app.globalData.dataTable.PLANT[dataIndex[0]][dataIndex[1]]
+    return value
+}
+
 Component({
     properties: {
         title: { type: String, value: '' },
@@ -22,8 +28,7 @@ Component({
                 }
             })
 
-            const dataIndex = app.globalData.dataIndex.PLANT_index[this.properties.datapoint]
-            const status = app.globalData.dataTable.PLANT[dataIndex[0]][dataIndex[2]]
+            const status = getIvalue(this.properties.datapoint)
 
             if (status === '1') {
                 this.setData({ isOn: true })

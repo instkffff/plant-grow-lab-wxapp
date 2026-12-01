@@ -1,0 +1,7 @@
+<view class="monitor-container">
+    <view class="monitor-title">{{title}}</view>
+    <view class="monitor-area">
+        <view class="monitor-value1">{{value1}}{{unit1}}</view>
+        <view class="monitor-value2">{{value2}}{{unit2}}</view>
+    </view>
+</view>

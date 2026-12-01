@@ -1,0 +1,7 @@
+<view class="input-container">
+    <view class="input-title">{{title}}</view>
+    <view class="input-area">
+        <image icon="{{iconName}}" src="{{icon}}" class="input-icon" />
+        <view class="input" bindtap="openModal">{{value}}</view>
+    </view>
+</view>

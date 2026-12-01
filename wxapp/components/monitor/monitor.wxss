@@ -1,0 +1,42 @@
+.monitor-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.monitor-title {
+    font-size: 16px;
+    color: #fff;
+    line-height: 32px;
+    text-align: left;
+    padding-left: 16px;
+    height: 32px;
+    background-color: #03565C;
+}
+
+.monitor-area {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid #03565C;
+    box-sizing: border-box;
+}
+
+.monitor-value1 {
+    font-size: 16px;
+    color: #fff;
+    line-height: 48px;
+    text-align: center;
+    height: 48px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.monitor-value2 {
+    font-size: 16px;
+    color: #fff;
+    line-height: 48px;
+    text-align: center;
+    height: 48px;
+    flex: 1;
+    border-left: 1px solid #03565C;
+    box-sizing: border-box;
+}
