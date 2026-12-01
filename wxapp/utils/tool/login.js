@@ -14,4 +14,4 @@ function login(userPhone, password) {
 */
 
 
-export { settag }
+export { login }

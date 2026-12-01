@@ -4,6 +4,8 @@ import { uuidAdd, uuidList, uuidRemove, uuidFindGroup } from './tool/uuidPool.js
 
 import { SYSTEM, indexQuery } from './indexQuery.js';
 
+import { emitter } from './event.js';
+
 function handleMessage(topic, payload) {
     const data = JSON.parse(payload.toString());
 
@@ -50,6 +52,11 @@ function handleAuthResponse(data) {
     } else {
         console.log("auth failed");
     }
+}
+
+
+function emitMessage(id, value) {
+    emitter.emit(id, value);
 }
 
 export { handleMessage }
