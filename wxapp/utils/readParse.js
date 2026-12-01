@@ -6,11 +6,11 @@ import { SYSTEM, indexQuery } from './indexQuery.js';
 
 import { emitter } from './event.js';
 
-function handleMessage(topic, payload) {
+function handleMessage(topic, payload, userPhone) {
     const data = JSON.parse(payload.toString());
 
     if (topic === authResponseTopic) {
-        handleAuthResponse(data);
+        handleAuthResponse(data, userPhone);
         return;
     }
 
@@ -46,8 +46,8 @@ function parseMain(data) {
     }
 }
 
-function handleAuthResponse(data) {
-    if (data.status === "success") {
+function handleAuthResponse(data, userPhone) {
+    if (data.status === "success" && data.userPhone === userPhone) {
         console.log("auth success");
     } else {
         console.log("auth failed");
