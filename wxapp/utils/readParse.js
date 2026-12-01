@@ -1,5 +1,9 @@
 import { mqttBroker, reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic, clientIdBase, getClientId } from './mqttConfig.js';
 
+import { uuidAdd, uuidList, uuidRemove, uuidFindGroup } from './tool/uuidPool.js';
+
+import { SYSTEM, indexQuery } from './indexQuery.js';
+
 function handleMessage(topic, payload) {
     const data = JSON.parse(payload.toString());
 

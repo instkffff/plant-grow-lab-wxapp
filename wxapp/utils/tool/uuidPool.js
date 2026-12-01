@@ -5,9 +5,13 @@ const pool = new Set();
  * 将 UUID 添加到池中
  * @param {string} uuid 
  */
-function uuidAdd(uuid) {
+function uuidAdd(uuid, group) {
     if (!uuid) return false;
-    pool.add(uuid);
+    const key = {
+        uuid: uuid,
+        group: group,
+    }
+    pool.add(key);
     return true;
 }
 
@@ -25,7 +29,27 @@ function uuidList() {
  * @returns {boolean} 是否删除成功
  */
 function uuidRemove(uuid) {
-    return pool.delete(uuid);
+    for (const item of pool) {
+        if (item.uuid === uuid) {
+            pool.delete(item);
+            return true;
+        }
+    }
+    return false;
 }
 
-export { uuidAdd, uuidList, uuidRemove }
+/**
+ * 根据 UUID 查找对应的 group
+ * @param {string} uuid
+ * @returns {string|undefined} 找到的 group，未找到返回 undefined
+ */
+function uuidFindGroup(uuid) {
+    for (const item of pool) {
+        if (item.uuid === uuid) {
+            return item.group;
+        }
+    }
+    return undefined;
+}
+
+export { uuidAdd, uuidList, uuidRemove, uuidFindGroup }

@@ -11,7 +11,7 @@ App({
         
     },
     globalData: {
-        phoneNumber: '',
+        userPhone: '',
         login: 'false',
         pickerArray: {
             light: [
