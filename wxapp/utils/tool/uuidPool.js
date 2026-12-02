@@ -5,11 +5,12 @@ const pool = new Set();
  * 将 UUID 添加到池中
  * @param {string} uuid 
  */
-function uuidAdd(uuid, group) {
+function uuidAdd(uuid, group, node) {
     if (!uuid) return false;
     const key = {
         uuid: uuid,
         group: group,
+        node: node,
     }
     pool.add(key);
     return true;
@@ -52,4 +53,13 @@ function uuidFindGroup(uuid) {
     return undefined;
 }
 
-export { uuidAdd, uuidList, uuidRemove, uuidFindGroup }
+function uuidFindNode(uuid) {
+    for (const item of pool) {
+        if (item.uuid === uuid) {
+            return item.node;
+        }
+    }
+    return undefined;
+}
+
+export { uuidAdd, uuidList, uuidRemove, uuidFindGroup, uuidFindNode }

@@ -1,21 +1,41 @@
 // app.js
 
-import { 
-    PLANT, ENVSYSTEM, ANIMAL, KLAB, MLAB, 
+import {
+    PLANT, ENVSYSTEM, ANIMAL, KLAB, MLAB,
     PLANT_index, ENVSYSTEM_index, ANIMAL_index,
     KLAB_index, MLAB_index
 } from './utils/data.js'
 
+import { mqttInit } from './utils/mqttClient.js'
+import { emitter } from './utils/event.js'
+
 App({
     onLaunch() {
-        
+        try {        
+            const client = mqttInit();
+            this.globalData.mqttClient = client;
+        } catch (e) {
+            console.error('MQTT init failed:', e);
+        }
+
+
+        /* const msg = {
+            node,
+            group,
+            name: tag.name,
+            value: tag.value,
+        } */
+        emitter.on('updateDataTable', (msg) => {
+            this.globalData.dataTable[msg.node][msg.group][msg.name] = msg.value;
+        })
     },
     globalData: {
         userPhone: '',
         login: 'false',
+        mqttClient: null,
         pickerArray: {
             light: [
-                '培养架一 | 一层', '培养架一 | 二层', '培养架一 | 三层', 
+                '培养架一 | 一层', '培养架一 | 二层', '培养架一 | 三层',
                 '培养架二 | 一层', '培养架二 | 二层', '培养架二 | 三层',
                 '培养架三 | 一层', '培养架三 | 二层', '培养架三 | 三层',
                 '培养架四 | 一层', '培养架四 | 二层', '培养架四 | 三层',
@@ -31,7 +51,6 @@ App({
             ],
         },
         dataTable: {
-            mqttClient: null,
             PLANT,
             ENVSYSTEM,
             ANIMAL,

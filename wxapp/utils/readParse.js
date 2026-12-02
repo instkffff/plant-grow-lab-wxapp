@@ -1,6 +1,6 @@
 import { mqttBroker, reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic, clientIdBase, getClientId } from './mqttConfig.js';
 
-import { uuidAdd, uuidList, uuidRemove, uuidFindGroup } from './tool/uuidPool.js';
+import { uuidAdd, uuidList, uuidRemove, uuidFindGroup, uuidFindNode } from './tool/uuidPool.js';
 
 import { SYSTEM, indexQuery } from './indexQuery.js';
 
@@ -26,23 +26,51 @@ function handleMessage(topic, payload, userPhone) {
 }
 
 function parseRespRead(data) {
+    const node = uuidFindNode(data.uuid);
     const group = uuidFindGroup(data.uuid);
     uuidRemove(data.uuid);
     if (!group) {
         return;
     }
     for (const tag of data.tags) {
-        handleTag(group, tag.name, tag.value);
+        console.log(node, group, tag.name, tag.value);
+
+        const msg = {
+            node,
+            group,
+            name: tag.name,
+            value: tag.value,
+        }
+
+        const id = indexQuery(node, group, tag.name) - 1
+        const theme = node + String(id)
+
+        console.log('theme', theme)
+
+        emitter.emit('updateDataTable', msg);
+        emitMessage(theme, tag.value);
     }
 }
 
 function parseMain(data) {
     uuidRemove(data.uuid);
     for (const [name, value] of Object.entries(data.values)) {
-        if (!tagMap[name]) {
-            continue;
+        console.log(data.node, data.group, name, value);
+
+        const msg = {
+            node: data.node,
+            group: data.group,
+            name,
+            value,
         }
-        handleTag(data.group, name, value);
+
+        const id = indexQuery(data.node, data.group, name) - 1
+        const theme = data.node + String(id)
+
+        console.log('theme', theme)
+
+        emitter.emit('updateDataTable', msg);
+        emitMessage(theme, value);
     }
 }
 
@@ -60,5 +88,3 @@ function emitMessage(id, value) {
 }
 
 export { handleMessage }
-
-

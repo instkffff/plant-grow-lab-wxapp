@@ -27,7 +27,7 @@ uuid = getUUID();
 
 function ReadReq(node, group) {
     const uuid = getUUID();
-    uuidAdd(uuid, group);
+    uuidAdd(uuid, group, node);
     
     const msg = {
         uuid: uuid,

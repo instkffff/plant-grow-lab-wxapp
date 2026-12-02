@@ -216,6 +216,8 @@ const ANIMAL = {
 }
 
 const SYSTEM = {
+    PLANT,
+    ENVSYSTEM,
     KLAB,
     MLAB,
     ANIMAL,
@@ -224,7 +226,5 @@ const SYSTEM = {
 function indexQuery(node, group, tag) {
     return SYSTEM[node][group][tag];
 }
-
-/* console.log(indexQuery('KLAB', 'AC', 'K')); */
 
 export { SYSTEM, indexQuery }

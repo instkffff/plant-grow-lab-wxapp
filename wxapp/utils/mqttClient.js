@@ -1,48 +1,57 @@
 import { mqttBroker, reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic, clientIdBase, getClientId } from './mqttConfig.js';
 
-/* api mqtt
+import mqtt from './lib/mqtt.min.js';
 
-{
-  "userPhone": "PhoneNumber",
-  "password": "Password"
+import { handleMessage } from './readParse.js';
+import { initialization } from './initialization.js';
+
+
+const topics = [reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic];
+
+function mqttInit() {
+
+    const client = mqtt.connect(mqttBroker, {
+        clientId: getClientId(clientIdBase),
+        clean: true,
+        reconnectPeriod: 5000,
+        connectTimeout: 4000,
+    });
+
+    client.on('connect', () => {
+        console.log('Connected to MQTT broker');
+        client.subscribe(topics, (err) => {
+            if (!err) {
+                console.log(`Successfully subscribed to topics: ${topics.join(', ')}`);
+                initialization(client);
+
+            } else {
+                console.error('Subscription error:', err);
+            }
+        });
+    });
+
+    client.on('message', (topic, payload) => {
+        handleMessage(topic, payload);
+        console.log(`Received message on topic ${topic}: ${payload.toString()}`);
+    });
+
+    client.on('error', (err) => {
+        console.error('[MQTT] 连接错误:', err);
+    });
+
+    client.on('close', () => {
+        console.log('[MQTT] 连接已关闭');
+    });
+
+    client.on('reconnect', () => {
+        console.log('[MQTT] 正在重连...');
+    });
+
+    return client;
 }
 
-res topic: /auth/response
-
-{
-  "status": "success" | "failed"
-}
-*/
-
-/* neuron mqtt
-
-respRead 消息示例
-
-{
-    "uuid": "f31d622b-278d-4071-a6f4-187f966efc20",
-    "tags": [
-        { "name": "ID", "value": 35 },
-        { "name": "MODE", "value": 1 },
-        { "name": "K", "value": 1 },
-        { "name": "R", "value": 0 },
-        { "name": "B", "value": 0 },
-        { "name": "W", "value": 0 },
-        { "name": "Y", "value": 2026 },
-        { "name": "M", "value": 11 },
-        { "name": "D", "value": 22 },
-        { "name": "HH", "value": 17 },
-        { "name": "MM", "value": 3 }
-    ]
-} 
-
-main 消息示例
-{ 
-    "node": "开关", 
-    "group": "switch1", 
-    "timestamp": 1786618610441, 
-    "values": { "k1": 1, "k2": 2, "k3": 3, "k4": 4, "k5": 5 }, 
-    "errors": { }, 
-    "metas": { } 
+function getClient() {
+    return _client;
 }
 
-*/
+export { mqttInit, getClient }

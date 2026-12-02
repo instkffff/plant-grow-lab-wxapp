@@ -7,9 +7,9 @@ function getIconUrl(iconName) {
     return '/components/input/' + iconName + '.svg'
 }
 
-function getIvalue(datapoint) {
-    const dataIndex = app.globalData.dataIndex.PLANT_index[datapoint]
-    const value = app.globalData.dataTable.PLANT[dataIndex[0]][dataIndex[1]]
+function getIvalue(datapoint, node) {
+    const dataIndex = app.globalData.dataIndex[node+'_index'][datapoint]
+    const value = app.globalData.dataTable[node][dataIndex[0]][dataIndex[1]]
     return value
 }
 
@@ -38,7 +38,11 @@ Component({
         clampB: {
             type: String,
             value: ''
-        }
+        },
+        node: {
+            type: String,
+            value: ''
+        },
     },
 
     data: {
@@ -47,17 +51,23 @@ Component({
 
     lifetimes: {
         attached() {
-            emitter.on(this.properties.datapoint, (data) => {
+
+            const theme = this.properties.node + this.properties.datapoint
+            
+            emitter.on(theme, (data) => {
                 this.setData({ value: data })
             })
 
             const name = this.properties.iconName
             this.setData({ icon: getIconUrl(name) })
-            const value = getIvalue(this.properties.datapoint)
+            const value = getIvalue(this.properties.datapoint, this.properties.node)
             this.setData({ value: value })
         },
         detached() {
-            emitter.off(this.properties.datapoint)
+
+            const theme = this.properties.node + this.properties.datapoint
+
+            emitter.off(theme)
         }
     },
 
