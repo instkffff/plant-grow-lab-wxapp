@@ -1,16 +1,14 @@
 // input.js
 import { emitter } from '../../utils/event.js'
+import { settag } from '../../utils/tool/settag.js'
+import { reqWrite } from '../../utils/mqttConfig.js'
+
+import { getIvalue, getGroupTag, getTheme } from '../tool.js'
 
 const app = getApp()
 
 function getIconUrl(iconName) {
     return '/components/input/' + iconName + '.svg'
-}
-
-function getIvalue(datapoint, node) {
-    const dataIndex = app.globalData.dataIndex[node+'_index'][datapoint]
-    const value = app.globalData.dataTable[node][dataIndex[0]][dataIndex[1]]
-    return value
 }
 
 Component({
@@ -52,7 +50,7 @@ Component({
     lifetimes: {
         attached() {
 
-            const theme = this.properties.node + this.properties.datapoint
+            const theme = getTheme(this.properties.node, this.properties.datapoint)
             
             emitter.on(theme, (data) => {
                 this.setData({ value: data })
@@ -60,12 +58,12 @@ Component({
 
             const name = this.properties.iconName
             this.setData({ icon: getIconUrl(name) })
-            const value = getIvalue(this.properties.datapoint, this.properties.node)
+            const value = getIvalue(this.properties.node, this.properties.datapoint)
             this.setData({ value: value })
         },
         detached() {
 
-            const theme = this.properties.node + this.properties.datapoint
+            const theme = getTheme(this.properties.node, this.properties.datapoint)
 
             emitter.off(theme)
         }
@@ -81,15 +79,23 @@ Component({
                 content: this.data.value,
                 success(res) {
                     if (res.confirm) {
-                        const newValue = res.content
+                        const newValue = Number(res.content)
                         if (newValue < self.properties.clampB) {
                             newValue = self.properties.clampB
                         }
                         if (newValue > self.properties.clampT) {
                             newValue = self.properties.clampT
                         }
+
                         // 实际改为 mqtt publish
-                        self.setData({ value: newValue })
+
+                        const node = self.properties.node
+                        const datapoint = self.properties.datapoint
+                        const { group, tag } = getGroupTag(node, datapoint)
+                        const msg = settag(node, group, tag, newValue)
+
+                        const mqttClient = app.globalData.mqttClient
+                        mqttClient.publish(reqWrite, JSON.stringify(msg))
                     }
                 }
             })

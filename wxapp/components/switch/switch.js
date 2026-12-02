@@ -30,7 +30,7 @@ Component({
                 this.setData(setIsOn(data))
             })
 
-            const status = getIvalue(this.properties.datapoint, this.properties.node)
+            const status = getIvalue(this.properties.node, this.properties.datapoint)
             this.setData(setIsOn(status))
         },
         detached() {
@@ -52,7 +52,7 @@ function handleToggle(isOn, node, datapoint) {
     // 状态直接 publish 到 mqtt 测试用 emit
     /* emitter.emit('2', data) */
 
-    const { group, tag } = getGroupTag(datapoint, node)
+    const { group, tag } = getGroupTag(node, datapoint)
     const mqttClient = app.globalData.mqttClient
 
     const msg = settag(node, group, tag, Number(data))

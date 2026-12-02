@@ -1,16 +1,16 @@
 const app = getApp()
 
-function getDataIndex(datapoint, node) {
+function getDataIndex(node, datapoint) {
     return app.globalData.dataIndex[node + '_index'][datapoint]
 }
 
-function getIvalue(datapoint, node) {
-    const dataIndex = getDataIndex(datapoint, node)
+function getIvalue(node, datapoint) {
+    const dataIndex = getDataIndex(node, datapoint)
     return app.globalData.dataTable[node][dataIndex[0]][dataIndex[1]]
 }
 
-function getGroupTag(datapoint, node) {
-    const dataIndex = getDataIndex(datapoint, node)
+function getGroupTag(node, datapoint) {
+    const dataIndex = getDataIndex(node, datapoint)
     return { group: dataIndex[0], tag: dataIndex[1] }
 }
 
