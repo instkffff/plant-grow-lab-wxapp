@@ -24,10 +24,7 @@ pickerArray: {
 
 Component({
     properties: {
-        source: {
-            type: String,
-            value: ''
-        }
+        source: { type: String, value: '' }
     },
     data: {
         index: 0
@@ -35,17 +32,19 @@ Component({
     lifetimes: {
         attached() {
             const array = app.globalData.pickerArray
-            let ListArray = []
-            ListArray = array[this.properties.source]
+            const ListArray = array[this.properties.source] || []
             this.setData({ array: ListArray })
+
+            // 关键：首屏主动广播一次，让接收方初始化显隐
+            emitter.emit('visible', 0)
         },
     },
-
     methods: {
         bindPickerChange(e) {
-            this.setData({ index: e.detail.value })
-            console.log(e.detail.value)
-            emitter.emit(this.properties.source, e.detail.value)
+            const index = Number(e.detail.value)   // 统一 number
+            console.log('visible', index)
+            this.setData({ index })
+            emitter.emit('visible', index)
         }
     }
 })

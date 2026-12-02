@@ -4,6 +4,7 @@
         "pickerbox": "/components/picker/picker",
         "switchbox": "/components/switch/switch",
         "inputbox": "/components/input/input",
-        "monitor": "/components/monitor/monitor"
+        "monitor": "/components/monitor/monitor",
+        "group": "/components/group/group"
     }
 }
