@@ -50,8 +50,4 @@ function mqttInit() {
     return client;
 }
 
-function getClient() {
-    return _client;
-}
-
-export { mqttInit, getClient }
+export { mqttInit }

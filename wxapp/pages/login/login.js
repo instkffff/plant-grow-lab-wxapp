@@ -1,22 +1,32 @@
 // pages/login/login.js
 
 import { emitter } from '../../utils/event.js';
+import { authTopic } from '../../utils/mqttConfig.js';
+import { phoneNumber } from '../../utils/phoneNumber.js';
+
+const app = getApp();
 
 Page({
     data: {
         username: '',
         password: ''
     },
-    lifetimes: {
-        attached() {
-            emitter.on('auth', (data) => {
-                console.log(data);
-            });
-        },
-        detached() {
-            emitter.off('auth');
-        }
+
+    onReady() {
+        emitter.on('authSuccess', () => {
+            app.globalData.login = 'true';
+            console.log('登录成功');
+            wx.navigateTo({
+                url: '../index/index',
+                success: () => console.log('跳转成功'),
+                fail: (err) => console.error('跳转失败:', err)  // ③ 关键！
+            })
+        })
     },
+    onUnload() {
+        emitter.off('authSuccess');
+    },
+
 
     onUsernameInput(e) {
         this.setData({ username: e.detail.value });
@@ -27,5 +37,20 @@ Page({
     onLogin() {
         console.log('手机号:', this.data.username);
         console.log('密码:', this.data.password);
+        const client = app.globalData.mqttClient;
+
+        /* {
+            "userPhone": "PhoneNumber",
+            "password": "Password"
+        } */
+        const msg = {
+            "userPhone": this.data.username,
+            "password": this.data.password
+        }
+
+        app.globalData.userPhone = this.data.username;
+        phoneNumber.phoneNumber = this.data.username;
+
+        client.publish(authTopic, JSON.stringify(msg));
     }
 })
