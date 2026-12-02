@@ -7,7 +7,7 @@ import { getIvalue, getGroupTag, getTheme } from '../tool.js'
 const app = getApp()
 
 function setIsOn(status) {
-    return status === 1 ? { isOn: true } : { isOn: false }
+    return status ? { isOn: true } : { isOn: false }
 }
 
 Component({
@@ -17,21 +17,35 @@ Component({
         option2: { type: String, value: '' },
         datapoint: { type: String, value: '' },
         node: { type: String, value: '' },
+        option1Value: { type: String, value: '' },
+        option2Value: { type: String, value: '' },
     },
     data: { isOn: false },
 
     lifetimes: {
         attached() {
             const theme = getTheme(this.properties.node, this.properties.datapoint)
-            console.log(theme)
 
-            emitter.on(theme, (data) => {
-                console.log('switchbox', data)
-                this.setData(setIsOn(data))
+            const option1Value = this.properties.option1Value
+            const option2Value = this.properties.option2Value
+
+            emitter.on(theme, (value) => {
+
+                if (value === Number(option1Value)) {
+                    this.setData(setIsOn(false))
+                } else if (value === Number(option2Value)) {
+                    this.setData(setIsOn(true))
+                }
             })
 
-            const status = getIvalue(this.properties.node, this.properties.datapoint)
-            this.setData(setIsOn(status))
+            const value = getIvalue(this.properties.node, this.properties.datapoint)
+
+            if (value === Number(option1Value)) {
+                this.setData(setIsOn(false))
+            } else if (value === Number(option2Value)) {
+                this.setData(setIsOn(true))
+            }
+
         },
         detached() {
             emitter.off(getTheme(this.properties.node, this.properties.datapoint))
@@ -40,13 +54,13 @@ Component({
 
     methods: {
         toggle() {
-            handleToggle(this.data.isOn, this.properties.node, this.properties.datapoint)
+            handleToggle(this.data.isOn, this.properties.node, this.properties.datapoint, this.properties.option1Value, this.properties.option2Value)
         }
     }
 })
 
-function handleToggle(isOn, node, datapoint) {
-    const data = isOn ? '0' : '1'
+function handleToggle(isOn, node, datapoint, option1Value, option2Value) {
+    const data = isOn ? 0 : 1
 
     console.log(data)
     // 状态直接 publish 到 mqtt 测试用 emit
@@ -55,7 +69,15 @@ function handleToggle(isOn, node, datapoint) {
     const { group, tag } = getGroupTag(node, datapoint)
     const mqttClient = app.globalData.mqttClient
 
-    const msg = settag(node, group, tag, Number(data))
+    let value = ''
+
+    if (data === 0) {
+        value = option1Value
+    } else if (data === 1) {
+        value = option2Value
+    }
+
+    const msg = settag(node, group, tag, Number(value))
 
     mqttClient.publish(reqWrite, JSON.stringify(msg))
 }

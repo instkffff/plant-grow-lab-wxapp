@@ -42,8 +42,14 @@ function parseRespRead(data) {
             value: tag.value,
         }
 
-        const id = indexQuery(node, group, tag.name) - 1
-        const theme = node + String(id)
+        const id = indexQuery(node, group, tag.name)
+
+        if (id === undefined) {
+            return;
+        }
+
+        const sel = id - 1
+        const theme = node + String(sel)
 
         console.log('theme', theme)
 
@@ -64,8 +70,14 @@ function parseMain(data) {
             value,
         }
 
-        const id = indexQuery(data.node, data.group, name) - 1
-        const theme = data.node + String(id)
+        const id = indexQuery(data.node, data.group, name)
+
+        if (id === undefined) {
+            return;
+        }
+
+        const sel = id - 1
+        const theme = data.node + String(sel)
 
         console.log('theme', theme)
 

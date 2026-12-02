@@ -1,5 +1,9 @@
 {
     "usingComponents": {
-        "nav": "/components/nav/nav"
+        "nav": "/components/nav/nav",
+        "pickerbox": "/components/picker/picker",
+        "switchbox": "/components/switch/switch",
+        "inputbox": "/components/input/input",
+        "monitor": "/components/monitor/monitor"
     }
 }

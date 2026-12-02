@@ -1,7 +1,7 @@
 <view class="container">
     <nav title="培养灯"></nav>
     <pickerbox source="light"></pickerbox>
-    <switchbox title="开关" node="PLANT" option1="关闭" option2="开启" datapoint="2"></switchbox>
+    <switchbox title="开关" node="PLANT" option1="关闭" option2="开启" option1Value="0" option2Value="1" datapoint="2"></switchbox>
     <inputbox title="R" node="PLANT" value="0" iconName="r" datapoint="3" clampT="255" clampB="0"></inputbox>
     <monitor title="RB" node="PLANT" value="0" unit="%" datapoint="3"></monitor>
 </view>
