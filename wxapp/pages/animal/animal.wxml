@@ -15,7 +15,7 @@
 
         <inputbox title="湿度设置[10-70%]" node="ANIMAL" value="0" iconName="wet" clampT="70" clampB="10" datapoint="2"></inputbox>      
 
-        <inputbox title="风量设定[16-30%]" node="ANIMAL" value="0" iconName="wind" clampT="16" clampB="30" datapoint="5"></inputbox>
+        <inputbox title="风量设定[16-30%]" node="ANIMAL" value="0" iconName="wind" clampT="30" clampB="16" datapoint="5"></inputbox>
 
         <monitor title="室内氨气" node="ANIMAL" value="0" unit="ppm" datapoint="6"></monitor>
 
