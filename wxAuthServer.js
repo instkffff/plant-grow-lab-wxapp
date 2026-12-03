@@ -4,14 +4,12 @@ import mqtt from 'mqtt';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { mqttBroker, authTopic, authResponseTopic, authClientId, authUsername, authPassword } from './config.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const mqttBroker = 'mqtt://192.168.50.127:1883';
-const authTopic = '/auth';
-const authResponseTopic = '/auth/response';
-const authClientId = 'wxAuthServer';
+
 
 const authFile = path.join(__dirname, 'userList.csv');
 
@@ -56,8 +54,14 @@ function loadUsers() {
 
 const users = loadUsers();
 
-// 连接 MQTT
-const client = mqtt.connect(mqttBroker, { clientId: authClientId });
+// 连接 MQTT (WSS)
+const client = mqtt.connect(mqttBroker, {
+    clientId: authClientId,
+    username: authUsername,
+    password: authPassword,
+    protocol: 'wss',
+    rejectUnauthorized: false,
+ });
 
 client.on('connect', () => {
     console.log('Connected to MQTT broker');
