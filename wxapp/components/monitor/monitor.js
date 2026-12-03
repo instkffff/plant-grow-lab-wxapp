@@ -24,6 +24,10 @@ Component({
             type: String,
             value: ''
         },
+        scale: {
+            type: Number,
+            value: 1
+        },
     },
 
     data: {
@@ -36,14 +40,14 @@ Component({
             const datapoint = this.properties.datapoint
             
             this.setData({
-                value: getIvalue(node, datapoint),
+                value: getIvalue(node, datapoint) / this.properties.scale,
             })
             
             const theme = getTheme(node, datapoint)
             
             emitter.on(theme, (value) => {
                 this.setData({
-                    value: value,
+                    value: value / this.properties.scale,
                 })
             })
         },

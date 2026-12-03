@@ -5,6 +5,7 @@ function getDataIndex(node, datapoint) {
 }
 
 function getIvalue(node, datapoint) {
+    console.log(node, datapoint)
     const dataIndex = getDataIndex(node, datapoint)
     return app.globalData.dataTable[node][dataIndex[0]][dataIndex[1]]
 }

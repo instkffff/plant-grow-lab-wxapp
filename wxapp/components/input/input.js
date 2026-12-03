@@ -92,7 +92,7 @@ Component({
                         const node = self.properties.node
                         const datapoint = self.properties.datapoint
                         const { group, tag } = getGroupTag(node, datapoint)
-                        const msg = settag(node, group, tag, newValue)
+                        const msg = settag(node, group, tag, Number(newValue))
 
                         const mqttClient = app.globalData.mqttClient
                         mqttClient.publish(reqWrite, JSON.stringify(msg))

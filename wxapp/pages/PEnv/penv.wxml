@@ -1,3 +1,81 @@
 <view class="container">
-    <nav title="恒温湿培养室"></nav>
+    <navbox title="恒温湿培养室"></navbox>
+
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll-view">
+        <view class="space"></view>
+
+        <!-- 设定 -->
+
+        <switchbox title="系统开关" node="ENVSYSTEM" 
+        option1="关闭" option2="开启" 
+        option1Value="0" option2Value="1" datapoint="18"></switchbox>
+
+        <inputbox title="温度设置[10-30℃]" node="ENVSYSTEM" 
+        value="0" iconName="sun" 
+        clampT="30" clampB="10" datapoint="16"></inputbox>
+
+        <inputbox title="湿度设置[10-70%]" node="ENVSYSTEM" 
+        value="0" iconName="wet" 
+        clampT="70" clampB="10" datapoint="17"></inputbox>
+
+        <inputbox title="新风风量[0-10000]" node="ENVSYSTEM" 
+        value="0" iconName="wind" 
+        clampT="10000" clampB="0" datapoint="19"></inputbox>
+
+        <!-- CO2 PA1 PA2 O2 -->
+
+        <monitor title="培养间 | CO2" node="ENVSYSTEM" 
+        value="0" unit="ppm" datapoint="12"></monitor>
+
+        <monitor title="培养间 | 压差" node="ENVSYSTEM" 
+        value="0" unit="Pa" datapoint="13"></monitor>
+
+        <monitor title="缓冲间 | 压差" node="ENVSYSTEM" 
+        value="0" unit="Pa" datapoint="14"></monitor>
+
+        <monitor title="培养间 | 氧气" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="15"></monitor>
+
+        <!-- 温度 -->
+         
+        <monitor title="培养架一 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="0" scale="10"></monitor>
+
+        <monitor title="培养架二 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="1" scale="10"></monitor>
+
+        <monitor title="培养架三 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="2" scale="10"></monitor>
+
+        <monitor title="培养架四 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="3" scale="10"></monitor>
+
+        <monitor title="接种间 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="4" scale="10"></monitor>
+
+        <monitor title="缓冲间 | 温度" node="ENVSYSTEM" 
+        value="0" unit="℃" datapoint="5" scale="10"></monitor>
+
+        <!-- 湿度 -->
+
+        <monitor title="培养架一 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="6" scale="10"></monitor>
+
+        <monitor title="培养架二 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="7" scale="10"></monitor>
+
+        <monitor title="培养架三 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="8" scale="10"></monitor> 
+
+        <monitor title="培养架四 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="9" scale="10"></monitor>
+
+        <monitor title="接种间 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="10" scale="10"></monitor>
+
+        <monitor title="缓冲间 | 湿度" node="ENVSYSTEM" 
+        value="0" unit="%" datapoint="11" scale="10"></monitor>
+
+    </scroll-view>
+    
 </view>

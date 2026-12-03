@@ -6,3 +6,15 @@
     background-color: #00101F;
     height: 100vh;
 }
+
+.scroll-view {
+    height: 100%;
+    padding-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+}
+
+.space {
+    height: 16px;
+    background-color: #00101F;
+}

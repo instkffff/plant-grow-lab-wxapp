@@ -1,4 +1,28 @@
 <view class="container">
-    <nav title="动物房"></nav>
-    
+
+    <navbox title="动物房"></navbox>
+
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll-view">
+
+        <view class="space"></view>
+
+        <switchbox title="空调启停" node="ANIMAL" option1="关闭" option2="开启" option1Value="0" option2Value="1" datapoint="0"></switchbox>
+        <switchbox title="空调通风模式" node="ANIMAL" option1="通风" option2="恒温恒湿" option1Value="4" option2Value="6" datapoint="3"></switchbox>
+        <switchbox title="整屋排风" node="ANIMAL" option1="关闭" option2="开启" option1Value="0" option2Value="1" datapoint="4"></switchbox>
+        <switchbox title="臭氧发生" node="ANIMAL" option1="关闭" option2="开启" option1Value="0" option2Value="1" datapoint="8"></switchbox>
+
+        <inputbox title="温度设置[10-30℃]" node="ANIMAL" value="0" iconName="sun" clampT="30" clampB="10" datapoint="1"></inputbox>
+
+        <inputbox title="湿度设置[10-70%]" node="ANIMAL" value="0" iconName="wet" clampT="70" clampB="10" datapoint="2"></inputbox>      
+
+        <inputbox title="风量设定[16-30%]" node="ANIMAL" value="0" iconName="wind" clampT="16" clampB="30" datapoint="5"></inputbox>
+
+        <monitor title="室内氨气" node="ANIMAL" value="0" unit="ppm" datapoint="6"></monitor>
+
+        <monitor title="室外氨气" node="ANIMAL" value="0" unit="ppm" datapoint="7"></monitor>
+
+        <monitor title="压差" node="ANIMAL" value="0" unit="Pa" datapoint="9"></monitor>
+
+    </scroll-view>
+
 </view>
