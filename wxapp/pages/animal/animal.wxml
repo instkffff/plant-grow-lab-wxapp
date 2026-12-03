@@ -23,6 +23,8 @@
 
         <monitor title="压差" node="ANIMAL" value="0" unit="Pa" datapoint="9"></monitor>
 
+        <view class="space"></view>
+        
     </scroll-view>
 
 </view>

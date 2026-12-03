@@ -76,6 +76,8 @@
         <monitor title="缓冲间 | 湿度" node="ENVSYSTEM" 
         value="0" unit="%" datapoint="11" scale="10"></monitor>
 
+        <view class="space"></view>
+
     </scroll-view>
     
 </view>

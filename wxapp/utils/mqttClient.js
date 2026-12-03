@@ -1,4 +1,4 @@
-import { mqttBroker, reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic, clientIdBase, getClientId } from './mqttConfig.js';
+import { mqttBroker, reqWrite, respWrite, reqRead, respRead, main, authTopic, authResponseTopic, clientIdBase, getClientId, username, password } from './mqttConfig.js';
 
 import mqtt from './lib/mqtt.min.js';
 
@@ -12,6 +12,8 @@ function mqttInit() {
 
     const client = mqtt.connect(mqttBroker, {
         clientId: getClientId(clientIdBase),
+        username: username,
+        password: password,
         clean: true,
         reconnectPeriod: 5000,
         connectTimeout: 4000,

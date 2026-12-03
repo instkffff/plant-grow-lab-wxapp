@@ -1,66 +1,36 @@
 <!--index.wxml-->
 
-<view class = "container">
-    <view id = "header">
-        <view id = "title">
+<view class="container">
+    <view id="header">
+        <view id="title">
             控制系统列表
         </view>
     </view>
-    <view id = "content">
-        <view id = "tooltip">
-            点击进入控制系统
-        </view>
-        <view id = "menu">
+
+    <view id="content">
+        <view id="menu">
 
             <!-- 跳转 "pages/PEnv/penv" -->
-            <view 
-                id = "Penv" 
-                class= "menu-item {{pressedId === 'Penv' ? 'pressed' : ''}}"
-                bindtouchstart="onTouchStart"
-                bindtouchend="onTouchEnd"
-                bindtouchcancel="onTouchEnd"
-                data-url="../PEnv/penv"
-            ></view>
+            <view id="Penv" class="menu-item {{pressedId === 'Penv' ? 'pressed' : ''}}" bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd" data-url="../PEnv/penv"></view>
 
             <!-- 跳转 "pages/light/light" -->
-            <view 
-                id = "Plight" 
-                class= "menu-item {{pressedId === 'Plight' ? 'pressed' : ''}}"
-                bindtouchstart="onTouchStart"
-                bindtouchend="onTouchEnd"
-                bindtouchcancel="onTouchEnd"
-                data-url="../light/light"
-            ></view>
+            <view id="Plight" class="menu-item {{pressedId === 'Plight' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"
+                data-url="../light/light"></view>
 
             <!-- 跳转 "pages/animal/animal" -->
-            <view 
-                id = "Animal" 
-                class= "menu-item {{pressedId === 'Animal' ? 'pressed' : ''}}"
-                bindtouchstart="onTouchStart"
-                bindtouchend="onTouchEnd"
-                bindtouchcancel="onTouchEnd"
-                data-url="../animal/animal"
-            ></view>
+            <view id="Animal" class="menu-item {{pressedId === 'Animal' ? 'pressed' : ''}}"
+                bindtouchstart="onTouchStart" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"
+                data-url="../animal/animal"></view>
 
             <!-- 跳转 "pages/KLab/klab" -->
-            <view 
-                id = "Klab" 
-                class= "menu-item {{pressedId === 'Klab' ? 'pressed' : ''}}"
-                bindtouchstart="onTouchStart"
-                bindtouchend="onTouchEnd"
-                bindtouchcancel="onTouchEnd"
-                data-url="../KLab/klab"
-            ></view>
+            <view id="Klab" class="menu-item {{pressedId === 'Klab' ? 'pressed' : ''}}" bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd" data-url="../KLab/klab"></view>
 
             <!-- 跳转 "pages/MLab/mlab" -->
-            <view 
-                id = "Mlab" 
-                class= "menu-item {{pressedId === 'Mlab' ? 'pressed' : ''}}"
-                bindtouchstart="onTouchStart"
-                bindtouchend="onTouchEnd"
-                bindtouchcancel="onTouchEnd"
-                data-url="../MLab/mlab"
-            ></view>
+            <view id="Mlab" class="menu-item {{pressedId === 'Mlab' ? 'pressed' : ''}}" bindtouchstart="onTouchStart"
+                bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd" data-url="../MLab/mlab"></view>
         </view>
 
     </view>

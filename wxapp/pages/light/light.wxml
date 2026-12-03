@@ -2,6 +2,8 @@
 
     <navbox title="培养灯"></navbox>
 
+    <view class="space"></view>
+
     <pickerbox source="light"></pickerbox>
 
     <group groupIndex="0">
@@ -290,5 +292,4 @@
         clampT="255" clampB="0" datapoint="71"></inputbox>
 
     </group>
-    
 </view>
