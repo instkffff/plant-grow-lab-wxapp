@@ -2,8 +2,6 @@
 
     <navbox title="培养灯"></navbox>
 
-    <view class="space"></view>
-
     <pickerbox source="light"></pickerbox>
 
     <group groupIndex="0">
