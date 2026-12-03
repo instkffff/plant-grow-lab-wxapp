@@ -6,9 +6,9 @@
 
     <group groupIndex="0">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="0"></inputbox>
+        clampT="9999" clampB="0" datapoint="0"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -34,9 +34,9 @@
 
     <group groupIndex="1">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="6"></inputbox>
+        clampT="9999" clampB="0" datapoint="6"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -62,9 +62,9 @@
 
     <group groupIndex="2">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="12"></inputbox>
+        clampT="9999" clampB="0" datapoint="12"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -90,9 +90,9 @@
 
     <group groupIndex="3">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="18"></inputbox>
+        clampT="9999" clampB="0" datapoint="18"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -118,9 +118,9 @@
 
     <group groupIndex="4">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="24"></inputbox>
+        clampT="9999" clampB="0" datapoint="24"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -146,9 +146,9 @@
 
     <group groupIndex="5">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="30"></inputbox>
+        clampT="9999" clampB="0" datapoint="30"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -174,9 +174,9 @@
 
     <group groupIndex="6">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="36"></inputbox>
+        clampT="9999" clampB="0" datapoint="36"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -194,9 +194,9 @@
 
     <group groupIndex="7">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="42"></inputbox>
+        clampT="9999" clampB="0" datapoint="42"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -214,9 +214,9 @@
 
     <group groupIndex="8">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="48"></inputbox>
+        clampT="9999" clampB="0" datapoint="48"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -233,9 +233,9 @@
 
     <group groupIndex="9">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="54"></inputbox>
+        clampT="9999" clampB="0" datapoint="54"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -253,9 +253,9 @@
 
     <group groupIndex="10">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="60"></inputbox>
+        clampT="9999" clampB="0" datapoint="60"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
@@ -273,9 +273,9 @@
 
     <group groupIndex="11">
 
-        <inputbox title="ID[0-1000]" node="PLANT" 
+        <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="1000" clampB="0" datapoint="66"></inputbox>
+        clampT="9999" clampB="0" datapoint="66"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
