@@ -3,6 +3,8 @@
 import { emitter } from '../../utils/event.js';
 import { authTopic } from '../../utils/mqttConfig.js';
 import { phoneNumber } from '../../utils/phoneNumber.js';
+import { login } from '../../utils/tool/loginmsg.js';
+
 
 const app = getApp();
 
@@ -43,10 +45,8 @@ Page({
             "userPhone": "PhoneNumber",
             "password": "Password"
         } */
-        const msg = {
-            "userPhone": this.data.username,
-            "password": this.data.password
-        }
+
+        const msg = login(this.data.username, this.data.password);
 
         app.globalData.userPhone = this.data.username;
         phoneNumber.phoneNumber = this.data.username;
