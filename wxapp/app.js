@@ -28,6 +28,9 @@ App({
         emitter.on('updateDataTable', (msg) => {
             this.globalData.dataTable[msg.node][msg.group][msg.name] = msg.value;
         })
+
+        // 最后上线禁用 console.log
+        // console.log = () => {};
     },
     globalData: {
         userPhone: '',
