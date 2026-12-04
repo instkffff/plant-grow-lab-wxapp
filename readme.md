@@ -204,8 +204,8 @@ sequenceDiagram
 | 首页 | `pages/index/index` | 功能入口导航 |
 | 光照 | `pages/light/light` | 光照参数控制 |
 | 动物 | `pages/animal/animal` | 动物实验管理 |
-| 科创 | `pages/KLab/klab` | 千级实验室控制 |
-| 微生物 | `pages/MLab/mlab` | 万级实验室控制 |
+| 千级 | `pages/KLab/klab` | 千级实验室控制 |
+| 万级 | `pages/MLab/mlab` | 万级实验室控制 |
 | 植物环境 | `pages/PEnv/penv` | 植物环境监控 |
 
 #### 自定义组件
