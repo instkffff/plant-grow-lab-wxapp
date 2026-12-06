@@ -1,4 +1,92 @@
+<!-- '空调设置',
+'细胞间', '缓冲间', -->
+
 <view class="container">
     <nav title="万级洁净实验室"></nav>
     <picker source="mlab"></picker>
+
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll-view">
+        <view class="space"></view>
+
+        <group groupIndex="0">
+
+            <switchbox title="空调启停状态" node="MLAB" 
+            option1="关闭" option2="开启" 
+            option1Value="0" option2Value="1" datapoint="0"></switchbox>
+
+            <inputbox title="温度设置[10-30℃]" node="MLAB" 
+            value="0" iconName="sun" 
+            clampT="30" clampB="10" datapoint="1"></inputbox>
+
+            <inputbox title="湿度设置[10-70%]" node="MLAB" 
+            value="0" iconName="wet" 
+            clampT="70" clampB="10" datapoint="2"></inputbox>
+
+            <switchbox title="空调通风模式" node="MLAB" 
+            option1="通风" option2="恒温恒湿" 
+            option1Value="4" option2Value="6" datapoint="3"></switchbox>
+
+            <inputbox title="风量设定[16-30%]" node="MLAB" 
+            value="0" iconName="wind" 
+            clampT="30" clampB="16" datapoint="4"></inputbox>
+
+        </group>
+
+        <group groupIndex="1">
+
+            <monitor title="温度" node="MLAB" 
+            value="0" unit="℃" datapoint="9" scale="1"></monitor>
+
+            <monitor title="湿度" node="MLAB" 
+            value="0" unit="%" datapoint="10" scale="1"></monitor>
+
+            <monitor title="尘埃粒子数" node="MLAB" 
+            value="0" unit="n/2.83L" datapoint="5" scale="1"></monitor>
+
+            <monitor title="压差" node="MLAB" 
+            value="0" unit="Pa" datapoint="12" scale="1"></monitor>
+
+            <monitor title="管道压差1" node="MLAB" 
+            value="0" unit="Pa" datapoint="14" scale="1"></monitor>
+
+            <monitor title="管道压差2" node="MLAB" 
+            value="0" unit="Pa" datapoint="15" scale="1"></monitor>
+
+            <monitor title="管道压差3" node="MLAB" 
+            value="0" unit="Pa" datapoint="16" scale="1"></monitor>
+
+            <monitor title="管道压差4" node="MLAB" 
+            value="0" unit="Pa" datapoint="17" scale="1"></monitor>
+
+            <monitor title="管道压差5" node="MLAB" 
+            value="0" unit="Pa" datapoint="18" scale="1"></monitor>
+
+            <monitor title="管道压差6" node="MLAB" 
+            value="0" unit="Pa" datapoint="19" scale="1"></monitor>
+
+        </group>
+
+        <group groupIndex="1">
+
+            <monitor title="温度" node="MLAB" 
+            value="0" unit="℃" datapoint="7" scale="1"></monitor>
+
+            <monitor title="湿度" node="MLAB" 
+            value="0" unit="%" datapoint="8" scale="1"></monitor>
+
+            <monitor title="尘埃粒子数" node="MLAB" 
+            value="0" unit="n/2.83L" datapoint="6" scale="1"></monitor>
+
+            <monitor title="压差" node="MLAB" 
+            value="0" unit="Pa" datapoint="11" scale="1"></monitor>
+
+            <monitor title="管道压差" node="MLAB" 
+            value="0" unit="Pa" datapoint="13" scale="1"></monitor>
+
+        </group>
+
+        <view class="space"></view>
+    </scroll-view>
+
+
 </view>
