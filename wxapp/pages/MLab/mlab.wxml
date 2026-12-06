@@ -6,7 +6,6 @@
     <pickerbox source="mlab"></pickerbox>
 
     <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll-view">
-        <view class="space"></view>
 
         <group groupIndex="0">
 

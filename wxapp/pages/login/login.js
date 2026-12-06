@@ -51,6 +51,10 @@ Page({
         app.globalData.userPhone = this.data.username;
         phoneNumber.phoneNumber = this.data.username;
 
-        client.publish(authTopic, JSON.stringify(msg));
+        try {
+            client.publish(authTopic, JSON.stringify(msg));
+        } catch (e) {
+            console.error('MQTT publish failed:', e);
+        }
     }
 })

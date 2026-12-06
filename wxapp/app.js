@@ -6,19 +6,26 @@ import {
     KLAB_index, MLAB_index
 } from './utils/data.js'
 
-import { mqttInit } from './utils/mqttClient.js'
+import { mqttInit, getMqttStatus, isMqttConnected } from './utils/mqttClient.js'
 import { emitter } from './utils/event.js'
 
+let reconnect = false;
+
 App({
-    onLaunch() {
-        try {        
+
+    onShow() {
+
+        try {
             const client = mqttInit();
             this.globalData.mqttClient = client;
         } catch (e) {
             console.error('MQTT init failed:', e);
         }
 
+    },
 
+
+    onLaunch() {
         /* const msg = {
             node,
             group,
