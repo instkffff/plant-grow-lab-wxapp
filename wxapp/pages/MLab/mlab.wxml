@@ -2,8 +2,8 @@
 '细胞间', '缓冲间', -->
 
 <view class="container">
-    <nav title="万级洁净实验室"></nav>
-    <picker source="mlab"></picker>
+    <navbox title="万级洁净实验室"></navbox>
+    <pickerbox source="mlab"></pickerbox>
 
     <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="scroll-view">
         <view class="space"></view>
@@ -14,6 +14,10 @@
             option1="关闭" option2="开启" 
             option1Value="0" option2Value="1" datapoint="0"></switchbox>
 
+            <switchbox title="空调通风模式" node="MLAB" 
+            option1="通风" option2="恒温恒湿" 
+            option1Value="4" option2Value="6" datapoint="3"></switchbox>
+
             <inputbox title="温度设置[10-30℃]" node="MLAB" 
             value="0" iconName="sun" 
             clampT="30" clampB="10" datapoint="1"></inputbox>
@@ -22,9 +26,6 @@
             value="0" iconName="wet" 
             clampT="70" clampB="10" datapoint="2"></inputbox>
 
-            <switchbox title="空调通风模式" node="MLAB" 
-            option1="通风" option2="恒温恒湿" 
-            option1Value="4" option2Value="6" datapoint="3"></switchbox>
 
             <inputbox title="风量设定[16-30%]" node="MLAB" 
             value="0" iconName="wind" 
@@ -66,7 +67,7 @@
 
         </group>
 
-        <group groupIndex="1">
+        <group groupIndex="2">
 
             <monitor title="温度" node="MLAB" 
             value="0" unit="℃" datapoint="7" scale="1"></monitor>

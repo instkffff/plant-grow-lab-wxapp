@@ -1,19 +1,18 @@
-
-<!-- '空调设置',
-'设备间1', '设备间2', '细胞间1', '细胞间2',
-'细胞间3', '细胞间4', '缓冲间', -->
-
 <view class="container">
 
-    <nav title="千级洁净实验室"></nav>
+    <navbox title="千级洁净实验室"></navbox>
 
-    <picker source="klab"></picker>
+    <pickerbox source="klab"></pickerbox>
 
     <group groupIndex="0">
 
         <switchbox title="空调启停状态" node="KLAB" 
         option1="关闭" option2="开启" 
         option1Value="0" option2Value="1" datapoint="0"></switchbox>
+
+        <switchbox title="空调通风模式" node="KLAB" 
+        option1="通风" option2="恒温恒湿" 
+        option1Value="4" option2Value="6" datapoint="3"></switchbox>
 
         <inputbox title="温度设置[10-30℃]" node="KLAB" 
         value="0" iconName="sun" 
@@ -22,10 +21,6 @@
         <inputbox title="湿度设置[10-70%]" node="KLAB" 
         value="0" iconName="wet" 
         clampT="70" clampB="10" datapoint="2"></inputbox>
-
-        <switchbox title="空调通风模式" node="KLAB" 
-        option1="通风" option2="恒温恒湿" 
-        option1Value="4" option2Value="6" datapoint="3"></switchbox>
 
         <inputbox title="风量设定[16-30%]" node="KLAB" 
         value="0" iconName="wind" 
@@ -65,7 +60,7 @@
         
     </group>
 
-    <group groupIndex="2">
+    <group groupIndex="3">
 
         <monitor title="压差" node="KLAB" 
         value="0" unit="Pa" datapoint="25" scale="1"></monitor>
@@ -81,7 +76,7 @@
         
     </group>
 
-    <group groupIndex="3">
+    <group groupIndex="4">
 
         <monitor title="压差" node="KLAB" 
         value="0" unit="Pa" datapoint="27" scale="1"></monitor>
@@ -97,7 +92,7 @@
         
     </group>
 
-    <group groupIndex="4">
+    <group groupIndex="5">
 
         <monitor title="压差" node="KLAB" 
         value="0" unit="Pa" datapoint="29" scale="1"></monitor>
@@ -113,7 +108,7 @@
         
     </group>
 
-    <group groupIndex="5">
+    <group groupIndex="6">
 
         <monitor title="压差" node="KLAB" 
         value="0" unit="Pa" datapoint="30" scale="1"></monitor>
@@ -129,7 +124,7 @@
         
     </group>
 
-    <group groupIndex="6">
+    <group groupIndex="7">
 
         <monitor title="缓冲间1压差" node="KLAB" 
         value="0" unit="Pa" datapoint="26" scale="1"></monitor>
