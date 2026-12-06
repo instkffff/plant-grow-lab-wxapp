@@ -12,16 +12,19 @@ import { emitter } from './utils/event.js'
 let reconnect = false;
 
 App({
-
+    onHide() {
+        this.globalData.mqttClient.end(); // 可选：主动断开，避免后台残留
+        this.globalData.mqttClient = null;
+    },
     onShow() {
-
-        try {
-            const client = mqttInit();
-            this.globalData.mqttClient = client;
-        } catch (e) {
-            console.error('MQTT init failed:', e);
+        if (this.globalData.mqttClient === null) {
+            try {
+                const client = mqttInit();
+                this.globalData.mqttClient = client;
+            } catch (e) {
+                console.error('MQTT init failed:', e);
+            }
         }
-
     },
 
 
