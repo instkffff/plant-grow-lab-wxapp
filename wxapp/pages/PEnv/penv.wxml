@@ -39,42 +39,42 @@
         <!-- 温度 -->
          
         <monitor title="培养架一 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="0" scale="10"></monitor>
+        value="0" unit="℃" datapoint="6" scale="10"></monitor>
 
         <monitor title="培养架二 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="1" scale="10"></monitor>
+        value="0" unit="℃" datapoint="7" scale="10"></monitor>
 
         <monitor title="培养架三 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="2" scale="10"></monitor>
+        value="0" unit="℃" datapoint="8" scale="10"></monitor>
 
         <monitor title="培养架四 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="3" scale="10"></monitor>
+        value="0" unit="℃" datapoint="9" scale="10"></monitor>
 
         <monitor title="接种间 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="4" scale="10"></monitor>
+        value="0" unit="℃" datapoint="10" scale="10"></monitor>
 
         <monitor title="缓冲间 | 温度" node="ENVSYSTEM" 
-        value="0" unit="℃" datapoint="5" scale="10"></monitor>
+        value="0" unit="℃" datapoint="11" scale="10"></monitor>
 
         <!-- 湿度 -->
 
         <monitor title="培养架一 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="6" scale="10"></monitor>
+        value="0" unit="%" datapoint="0" scale="10"></monitor>
 
         <monitor title="培养架二 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="7" scale="10"></monitor>
+        value="0" unit="%" datapoint="1" scale="10"></monitor>
 
         <monitor title="培养架三 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="8" scale="10"></monitor> 
+        value="0" unit="%" datapoint="2" scale="10"></monitor> 
 
         <monitor title="培养架四 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="9" scale="10"></monitor>
+        value="0" unit="%" datapoint="3" scale="10"></monitor>
 
         <monitor title="接种间 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="10" scale="10"></monitor>
+        value="0" unit="%" datapoint="4" scale="10"></monitor>
 
         <monitor title="缓冲间 | 湿度" node="ENVSYSTEM" 
-        value="0" unit="%" datapoint="11" scale="10"></monitor>
+        value="0" unit="%" datapoint="5" scale="10"></monitor>
 
         <view class="space"></view>
 
