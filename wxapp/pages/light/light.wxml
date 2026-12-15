@@ -27,8 +27,12 @@
         clampT="255" clampB="0" datapoint="4"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
+        value="0" iconName="w1" 
         clampT="255" clampB="0" datapoint="5"></inputbox>
+
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="6"></inputbox>
 
     </group>
 
@@ -36,27 +40,31 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="6"></inputbox>
+        clampT="9999" clampB="0" datapoint="7"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="7"></switchbox>
+        option1Value="0" option2Value="1" datapoint="8"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="8"></switchbox>
+        option1Value="0" option2Value="1" datapoint="9"></switchbox>
 
         <inputbox title="R[0-255]" node="PLANT" 
         value="0" iconName="r" 
-        clampT="255" clampB="0" datapoint="9"></inputbox>
+        clampT="255" clampB="0" datapoint="10"></inputbox>
 
         <inputbox title="B[0-255]" node="PLANT" 
         value="0" iconName="b" 
-        clampT="255" clampB="0" datapoint="10"></inputbox>
+        clampT="255" clampB="0" datapoint="11"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="11"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="12"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="13"></inputbox>
 
     </group>
 
@@ -64,27 +72,31 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="12"></inputbox>
+        clampT="9999" clampB="0" datapoint="14"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="13"></switchbox>
+        option1Value="0" option2Value="1" datapoint="15"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="14"></switchbox>
+        option1Value="0" option2Value="1" datapoint="16"></switchbox>
 
         <inputbox title="R[0-255]" node="PLANT" 
         value="0" iconName="r" 
-        clampT="255" clampB="0" datapoint="15"></inputbox>
+        clampT="255" clampB="0" datapoint="17"></inputbox>
 
         <inputbox title="B[0-255]" node="PLANT" 
         value="0" iconName="b" 
-        clampT="255" clampB="0" datapoint="16"></inputbox>
+        clampT="255" clampB="0" datapoint="18"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="17"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="19"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="20"></inputbox>
 
     </group>
 
@@ -92,27 +104,31 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="18"></inputbox>
+        clampT="9999" clampB="0" datapoint="21"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="19"></switchbox>
+        option1Value="0" option2Value="1" datapoint="22"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="20"></switchbox>
+        option1Value="0" option2Value="1" datapoint="23"></switchbox>
 
         <inputbox title="R[0-255]" node="PLANT" 
         value="0" iconName="r" 
-        clampT="255" clampB="0" datapoint="21"></inputbox>
+        clampT="255" clampB="0" datapoint="24"></inputbox>
 
         <inputbox title="B[0-255]" node="PLANT" 
         value="0" iconName="b" 
-        clampT="255" clampB="0" datapoint="22"></inputbox>
+        clampT="255" clampB="0" datapoint="25"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="23"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="26"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="27"></inputbox>
 
     </group>
 
@@ -120,27 +136,31 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="24"></inputbox>
+        clampT="9999" clampB="0" datapoint="28"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="25"></switchbox>
+        option1Value="0" option2Value="1" datapoint="29"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="26"></switchbox>
+        option1Value="0" option2Value="1" datapoint="30"></switchbox>
 
         <inputbox title="R[0-255]" node="PLANT" 
         value="0" iconName="r" 
-        clampT="255" clampB="0" datapoint="27"></inputbox>
+        clampT="255" clampB="0" datapoint="31"></inputbox>
 
         <inputbox title="B[0-255]" node="PLANT" 
         value="0" iconName="b" 
-        clampT="255" clampB="0" datapoint="28"></inputbox>
+        clampT="255" clampB="0" datapoint="32"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="29"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="33"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="34"></inputbox>
 
     </group>
 
@@ -148,51 +168,35 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="30"></inputbox>
+        clampT="9999" clampB="0" datapoint="35"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="31"></switchbox>
+        option1Value="0" option2Value="1" datapoint="36"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="32"></switchbox>
+        option1Value="0" option2Value="1" datapoint="37"></switchbox>
 
         <inputbox title="R[0-255]" node="PLANT" 
         value="0" iconName="r" 
-        clampT="255" clampB="0" datapoint="33"></inputbox>
+        clampT="255" clampB="0" datapoint="38"></inputbox>
 
         <inputbox title="B[0-255]" node="PLANT" 
         value="0" iconName="b" 
-        clampT="255" clampB="0" datapoint="34"></inputbox>
+        clampT="255" clampB="0" datapoint="39"></inputbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="35"></inputbox>
-
-    </group>
-
-    <group groupIndex="6">
-
-        <inputbox title="ID[0-9999]" node="PLANT" 
-        value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="36"></inputbox>
-
-        <switchbox title="MODE" node="PLANT" 
-        option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="37"></switchbox>
-
-        <switchbox title="开关" node="PLANT" 
-        option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="38"></switchbox>
-
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="40"></inputbox>
+        
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
+        value="0" iconName="w2" 
         clampT="255" clampB="0" datapoint="41"></inputbox>
 
     </group>
 
-    <group groupIndex="7">
+    <group groupIndex="6">
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
@@ -207,8 +211,36 @@
         option1Value="0" option2Value="1" datapoint="44"></switchbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
+        value="0" iconName="w1" 
         clampT="255" clampB="0" datapoint="47"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="48"></inputbox>
+
+    </group>
+
+    <group groupIndex="7">
+
+        <inputbox title="ID[0-9999]" node="PLANT" 
+        value="0" iconName="id" 
+        clampT="9999" clampB="0" datapoint="49"></inputbox>
+
+        <switchbox title="MODE" node="PLANT" 
+        option1="手动" option2="程序" 
+        option1Value="0" option2Value="1" datapoint="50"></switchbox>
+
+        <switchbox title="开关" node="PLANT" 
+        option1="关闭" option2="开启" 
+        option1Value="0" option2Value="1" datapoint="51"></switchbox>
+
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="54"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="55"></inputbox>
 
     </group>
 
@@ -216,38 +248,47 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="48"></inputbox>
+        clampT="9999" clampB="0" datapoint="56"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="49"></switchbox>
+        option1Value="0" option2Value="1" datapoint="57"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="50"></switchbox>
+        option1Value="0" option2Value="1" datapoint="58"></switchbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="53"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="61"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="62"></inputbox>
+
     </group>
 
     <group groupIndex="9">
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="54"></inputbox>
+        clampT="9999" clampB="0" datapoint="63"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="55"></switchbox>
+        option1Value="0" option2Value="1" datapoint="64"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="56"></switchbox>
+        option1Value="0" option2Value="1" datapoint="65"></switchbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="59"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="68"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="69"></inputbox>
 
     </group>
 
@@ -255,19 +296,23 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="60"></inputbox>
+        clampT="9999" clampB="0" datapoint="70"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="61"></switchbox>
+        option1Value="0" option2Value="1" datapoint="71"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="62"></switchbox>
+        option1Value="0" option2Value="1" datapoint="72"></switchbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="65"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="75"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="76"></inputbox>
 
     </group>
 
@@ -275,19 +320,24 @@
 
         <inputbox title="ID[0-9999]" node="PLANT" 
         value="0" iconName="id" 
-        clampT="9999" clampB="0" datapoint="66"></inputbox>
+        clampT="9999" clampB="0" datapoint="77"></inputbox>
 
         <switchbox title="MODE" node="PLANT" 
         option1="手动" option2="程序" 
-        option1Value="0" option2Value="1" datapoint="67"></switchbox>
+        option1Value="0" option2Value="1" datapoint="78"></switchbox>
 
         <switchbox title="开关" node="PLANT" 
         option1="关闭" option2="开启" 
-        option1Value="0" option2Value="1" datapoint="68"></switchbox>
+        option1Value="0" option2Value="1" datapoint="79"></switchbox>
 
         <inputbox title="W[0-255]" node="PLANT" 
-        value="0" iconName="w" 
-        clampT="255" clampB="0" datapoint="71"></inputbox>
+        value="0" iconName="w1" 
+        clampT="255" clampB="0" datapoint="82"></inputbox>
+        
+        <inputbox title="W[0-255]" node="PLANT" 
+        value="0" iconName="w2" 
+        clampT="255" clampB="0" datapoint="83"></inputbox>
 
     </group>
+
 </view>
