@@ -40,7 +40,7 @@ App({
         })
 
         // 最后上线禁用 console.log
-        // console.log = () => {};
+        console.log = () => {};
     },
     globalData: {
         userPhone: '',
