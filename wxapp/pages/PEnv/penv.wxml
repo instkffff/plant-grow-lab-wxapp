@@ -18,10 +18,6 @@
         value="0" iconName="wet" 
         clampT="70" clampB="10" datapoint="17"></inputbox>
 
-        <inputbox title="新风风量[0-10000]" node="ENVSYSTEM" 
-        value="0" iconName="wind" 
-        clampT="10000" clampB="0" datapoint="19"></inputbox>
-
         <!-- CO2 PA1 PA2 O2 -->
 
         <monitor title="培养间 | CO2" node="ENVSYSTEM" 
